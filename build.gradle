@@ -17,9 +17,15 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    // Fabric Loader supplies Mixin at runtime; this dependency is for compilation/AP only.
-    compileOnly "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7"
-    annotationProcessor "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7"
+    // Mixin annotations are supplied by Fabric Loader. Do not add the legacy
+    // Mixin annotation processor: Minecraft 26.3 is unobfuscated and Loom
+    // remaps mixin targets directly in the compiled classes.
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = false
+    }
 }
 
 processResources {
