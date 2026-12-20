@@ -23,11 +23,12 @@ import net.minecraft.world.entity.animal.Animal;
  * A negative age is a baby growing up; a positive age is the parent's
  * post-breeding cooldown. Both values come from vanilla's synced entity age.
  */
-@Mixin(EntityRenderer.class)
+@Mixin(value = EntityRenderer.class, remap = false)
 public abstract class EntityRendererMixin {
     @Inject(
         method = "extractNameTags(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FDD)V",
-        at = @At("TAIL")
+        at = @At("TAIL"),
+        remap = false
     )
     private void animalTimer$addTimerLabel(
         Entity entity,
@@ -63,7 +64,6 @@ public abstract class EntityRendererMixin {
         ).withStyle(ChatFormatting.GRAY);
 
         // Keep custom animal names, but append the timer on the same line.
-        // This avoids creating a second vertically stacked nameplate.
         MutableComponent label = Component.empty();
         if (renderState.nameTag != null) {
             label.append(renderState.nameTag);
