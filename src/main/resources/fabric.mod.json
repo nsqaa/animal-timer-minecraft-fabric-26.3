@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "animal_timer",
+  "version": "${version}",
+  "name": "Animal Timer",
+  "description": "Shows growth and breeding cooldown timers above animals.",
+  "authors": ["nsqaa"],
+  "license": "MIT",
+  "mixins": [
+    "animal_timer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
